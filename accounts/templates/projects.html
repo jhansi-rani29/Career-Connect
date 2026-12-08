@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="my-projects-page">
+    <div class="my-projects-container">
+        <div class="projects-header">
+    <h2>My Projects</h2>
+
+<a href="{% url 'add_project' %}">Add New Project</a>
+</div>
+{% for p in projects %}
+    <div class="my-project-card">
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.description }}</p>
+        <p>{{ p.technologies_used }}</p>
+
+        <a href="{{ p.github_url }}">GitHub</a>
+
+        <a href="{% url 'edit_project' p.id %}">Edit</a>
+        
+        <form method="POST" action="{% url 'delete_project' p.id %}">
+        {% csrf_token %}
+        <button type="submit">Delete</button>
+</form>
+       
+    </div>
+{% empty %}
+    <p class="no-projects">No projects added yet.</p>
+{% endfor %}
+</body>
+</html>

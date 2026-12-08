@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="saved-jobs-page">
+  <div class="saved-jobs-container">
+      {% for job in saved_jobs %}
+      <div class="saved-job-card">
+    <p>Title:{{ job.job.title  }}</p>
+    <p>Company:{{  job.job.Company }}</p>
+    <p>Location:{{ job.job.location }}</p>
+   <p>Job_type:{{ job.job.job_type }}</p>
+   <a href="{% url 'job_details' job.job.id %}">CLICK HERE</a>
+   <!---<a href="{url 'view_details' job.job.id }">view_details</a>--->
+   <a href="{% url 'remove_bookmark' job.id %}">remove_bookmark</a>
+      </div>
+      {% empty %}
+ {% endfor %}
+  </div>
+</body>
+</html>

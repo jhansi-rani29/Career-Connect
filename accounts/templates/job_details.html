@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="job-details-page">
+    <div class="job-details-card">
+    <h2>{{   selected_job.title }}</h2>
+    <p>Company:{{  selected_job.Company }}</p>
+    <p>Location:{{  selected_job.location }}</p>
+   <p>Job_type:{{  selected_job.job_type }}</p>
+   <p>Work_mode:{{  selected_job.work_mode }}</p>
+    <p>Description:{{  selected_job.description }}</p>
+    <p>experience:{{  selected_job.experience}}</p>
+    
+
+    {% if selected_job.job_type == 'Internship' %}
+    <p>duration:{{ selected_job.duration }}</p>
+    <p>stipend_type:{{ selected_job.stipend_type }}</p>
+    <p>stipend_amount:{{ stipend_amount }}</p>
+    {% endif %}
+    <P>qualification:{{  selected_job.qualification }}</P>
+    <p>skills:{{  selected_job.skills }}</p>
+    <p>required_skills:{{ selected_job.required_skills }}</p>
+    <p>salary:{{  selected_job.salary }}</p>
+    <p>eligibility:{{  selected_job.eligibility }}</p>
+    <p>responsibilities:{{  selected_job.responsibilities }}</p>
+    <p>application_deadl{{ selected_job.application_deadline }}</p>
+    <p>posted_at:{{  selected_job.posted_at }}</p>
+    {% if request.user.Role == 'Job_seeker' %}
+    <p>matched_skills: {{ matched_skills|join:',' }}</p>
+    <p>missing_skill: {{ missing_skill }}</p>    
+    <p>match count: {{ matched_skills|length }}</p>
+    <p>match_percentage: {{ match_percentage }}%</p>
+    {% endif %}
+    {% if has_applied %}
+    <button type="button" disable>Applide</button>
+    {% else %}
+    {% if request.user.Role == 'Job_seeker' %}
+    <a href="{% url 'apply' selected_job.id %}">APPLY</a>
+    <a href="{% url 'save_job' selected_job.id %}">Bookmark job</a>
+    
+    {% endif %}
+
+    
+    {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="recruiter-dashboard-page">
+    <div class="recruiter-dashboard-container">
+    <h2>Recruiter Dashboard</h2>
+    <header>
+        <ul class="dashboard-navigation">
+            <li><a href="{% url 'post_job' %}">Post a Job</a></li>
+            <li><a href="{% url 'recruiter_application' %}">Application Received</a></li>
+            <li><a href="{% url 'logout' %}">Logout</a></li>
+        </ul>
+    </header>
+    <h2>My posted jobs</h2> 
+    <h2>Recruiter Analytics</h2>
+
+<p>Total Applications: {{ application_stats.total_applications }}</p>
+
+<p>Shortlisted: {{ application_stats.shortlisted_applications }}</p>
+
+<p>Rejected: {{ application_stats.rejected_applications }}</p>
+
+    {% for jobs in recruiter_jobs %}  
+    
+    <div class="recruiter-job-card">
+    <h4>title:{{ jobs.title }}</h4>
+    <h4>company:{{ jobs.Company }}</h4>
+    <a href="{% url 'job_details'  jobs.id %}">view details</a>
+    <a href="{% url 'recruiter_application' %}">Applications</a>
+<form method="POST">
+<a href="{% url 'delete_post' jobs.id %}">Delete</a>
+
+    {% csrf_token %}
+     
+    
+</form>
+<a href="{% url 'edit_job' jobs.id %}">Edit</a>
+</div>
+{% empty %}
+<p>you haven't posted any jobs yet. start by posting your first job!</p>
+{% endfor %}
+    </div>
+  
+</body>
+</html>

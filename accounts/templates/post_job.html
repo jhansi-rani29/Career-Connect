@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="post-job-page">
+    <div class="post-job-container">
+    <div class="'post-job-card">
+    <h4>Post a job</h4>
+    <form method="POST">
+    {% csrf_token %}
+    {{ form.errors }}
+   
+    {{ form.title.label_tag }}
+    {{ form.title }}
+    {{ form.Company.label_tag }}
+    {{ form.Company  }}
+    {{ form.location.label_tag }}
+    {{ form.location }}
+    {{ form.job_type.label_tag  }}
+    {{ form.job_type }}
+    {{ form.work_mode.label_tag }}
+    {{ form.work_mode }}
+    {{ form.description.label_tag }}
+    {{ form.description }}
+    {{ form.experience.label_tag }}
+    {{ form.experience }}
+    <div id="Internship-fields" style="display:none;">
+    {{ form.duration.label_tag }}
+    {{ form.duration }}
+
+    {{ form.stipend_type.label_tag }}
+    {{ form.stipend_type }}
+
+    {{ form.stipend_amount.label_tag }}
+    {{ form.stipend_amount }}
+</div>
+
+{{ form.qualifications.label_tag }}
+{{ form.qualifications }}
+
+{{ form.skills.label_tag }}
+{{ form.skills }}
+
+{{ form.required_skills.label_tag }}
+{{ form.required_skills }}
+{{ form.salary.label_tag }}
+{{ form.salary }}
+
+{{ form.eligibility.label_tag }}
+{{ form.eligibility }}
+
+{{ form.responsibilities.label_tag }}
+{{ form.responsibilities }}
+
+{{ form.application_deadline.label_tag }}
+{{ form.application_deadline }}
+
+{{ form.posted_at.label_tag }}
+{{ form.posted_at }}
+<button type="submit">Post Job</button>
+</form>
+<script>
+    const jobType = document.getElementById('id_job_type');
+const internshipFields = document.getElementById('Internship-fields');
+
+function toggleInternshipFields() {
+console.log(jobType);
+console.log(jobType.value);
+    if (jobType.value.trim().toLowerCase() === 'internship') {
+        internshipFields.style.display = 'block';
+    } else {
+        internshipFields.style.display = 'none';
+    }
+}
+
+toggleInternshipFields();
+
+jobType.addEventListener('change', toggleInternshipFields);
+
+</script>
+</div>
+</div>
+</body>
+</html>

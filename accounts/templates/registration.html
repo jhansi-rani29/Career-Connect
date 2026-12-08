@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register | Career Connect</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body class="register-page">
+
+    <div class="register-wrapper">
+
+        <!-- Left branding section -->
+        <div class="register-brand">
+            <h1>Career Connect</h1>
+            <h2>Your next chapter starts here.</h2>
+            <p>
+                Discover opportunities. Build skills.
+                Shape your career.
+            </p>
+        </div>
+
+        <!-- Right registration card -->
+        <div class="card">
+
+            <h2>Create Your Account</h2>
+            <p class="register-subtitle">
+                Join Career Connect and move towards your goals.
+            </p>
+
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <button type="submit">Create Account</button>
+            </form>
+
+            <p class="login-link">
+                Already have an account?
+                <a href="{% url 'login' %}">Sign in</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

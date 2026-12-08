@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <div class="delete-job-page">
+        <div class="delete-job-card">
+            
+    <h2>Are you sure you want to delete this job post?</h2>
+    <h4>{{ job.title }}</h4>
+    <p>{{ job.Company }}</p>
+    
+    <form method="POST">
+    {% csrf_token %}
+     <button type="submit" class="delete-confirm-btn">Confirm Delete</button>
+</form>
+<a href="{% url 'recruiter_dashboard' %}">Cancel</a>
+</div>
+</div>
+</body>
+</html>

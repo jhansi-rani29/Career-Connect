@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+      <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+   <body class="my-applications-page">
+
+    <div class="applications-container">
+
+        <h1>My Applications</h1>
+
+        <div class="applications-list">
+            {% for i in application %}
+
+                <div class="application-card">
+                    <h2>{{ i.job.title }}</h2>
+                    <p>{{ i.job.company }}</p>
+                    <p>Applied on: {{ i.applied_at }}</p>
+                    <p>Status: {{ i.status }}</p>
+                </div>
+
+            {% empty %}
+                <p class="no-applications">You haven't applied for any jobs yet.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+
+</body>
+</body>
+</html>

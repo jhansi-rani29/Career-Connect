@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+      <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="internships-page">
+    <form request.method="Get">
+        <input type="title" name="title">
+         <input type="Company" name="Company">
+          <input type="location" name="location">
+        <button type="submit">Submit</button>
+       </form>
+    {% if internships %}
+    <h1>Available internships</h1>
+    <div class="internship-list">
+    {% for internship in internships %}
+    <div class="internship-card">
+    <h2>title:{{  internship.title }}</h2>
+    <p>Company:{{ internship.Company }}</p>
+    <a href="{% url 'job_details' internship.id %}">CLICK HERE</a>
+    </div>
+    {% empty %}
+    <h4>no internships found</h4>
+    {% endfor %}
+    {% else %}
+   
+      
+       {% endif %}
+</body>
+</html>

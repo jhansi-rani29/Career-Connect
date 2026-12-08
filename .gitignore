@@ -1,0 +1,47 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache files
+_pycache_/
+*.py[cod]
+
+# Local databases and backups
+*.sqlite3
+*.db
+*.bak
+*.backup
+# Project-specific backup and transfer data
+career_connect_backup.sqlite3
+career_connect_transfer.json
+data_backup.json
+
+# User-uploaded files and private resumes
+media/
+
+staticfiles/
+
+# Logs
+*.log
+
+# IDE and editor files
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# User profile uploads
+profile_picture/
+
+# Temporary backups and tests
+style.css_backup
+old_environment_packages.txt
+test_pdf.py

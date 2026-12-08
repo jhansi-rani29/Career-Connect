@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="recruiter-applications-pages">
+    <div class="recruiter-application-container">
+        <h1>received application</h1>
+    {% for app in application %}
+    <div class="recruiter-application-card">
+    <form method="POST" action="{% url 'update_application_status' app.id %}">
+    {% csrf_token %}
+
+    <label>Update Status:</label>
+    <select name="status">
+        <option value="Applied" {% if app.status == 'Applied' %}Selected{% endif %}>Applied</option>
+        <option value="Under Review" {% if app.status == 'Under Review' %}Selected{% endif %}>Under Review</option>
+        <option value="Shortlisted" {% if app.status == 'Shortlisted' %}Selected{% endif %}>Shortlisted</option>
+        <option value="Rejected" {% if app.status == 'Rejected' %}Selected{% endif %}>Rejected</option>
+        <option value="Selected" {% if app.status == 'Selected' %}Selected{% endif %}></option>Selected</option>
+    </select>
+
+    <button type="submit">Update Status</button>
+</form>
+    <p>Username:{{ app.user.username }}</p>
+    <p>Email:{{ app.user.email }}</p>
+    <p>Job:{{ app.job.title }}</p>
+    <p>Status:{{ app.status }}</p>
+    {% if app.Resume %}
+        <a href="{% url 'view_resume' app.id %}" target="_blank">View Resume</a>
+        
+    {% else %}
+       <p>No resume uploaded</p>
+{% endif %}
+ {% empty %}
+ <p class="no-recruiter-applications">No applications received yet.</p>
+ {% endfor %}
+ </div>
+    </div>
+</body>
+</html>

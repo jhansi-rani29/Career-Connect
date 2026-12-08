@@ -1,0 +1,241 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Career Connect | Home</title>
+
+    <!-- Link to your existing CSS file -->
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+
+        <h2 class="logo">Career Connect</h2>
+
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'jobs' %}">Jobs</a>
+            <a href="{% url 'internships' %}">Internships</a>
+            <a href="{% url 'profile' %}">My Profile</a>
+            <a href="{% url 'My_Application' %}">My Applications</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+
+    </nav>
+
+
+    <main class="dashboard-container">
+
+        <!-- Welcome section -->
+        <section class="welcome-section">
+
+            <h1>Welcome, {{ user.username }}!</h1>
+
+            <p>
+                Discover opportunities and take the next step
+                in your career with Career Connect.
+            </p>
+
+        </section>
+
+
+        <!-- Main dashboard: Left and Right columns -->
+        <div class="dashboard-layout">
+
+
+            <!-- LEFT COLUMN -->
+            <div class="main-content">
+
+
+                <!-- Latest Jobs -->
+                <section class="latest-jobs-section">
+
+                    <div class="section-header">
+                        <h2>Latest Opportunities</h2>
+
+                        <a href="{% url 'jobs' %}">
+                            View All Jobs
+                        </a>
+                    </div>
+
+
+                    {% for job in latest_jobs %}
+
+                        <div class="job-card">
+
+                            <h3>{{ job.title }}</h3>
+
+                            <p>
+                                <strong>Company:</strong>
+                                {{ job.company }}
+                            </p>
+
+                            <p>
+                                <strong>Location:</strong>
+                                {{ job.location }}
+                            </p>
+
+                            <p>
+                                <strong>Job Type:</strong>
+                                {{ job.job_type }}
+                            </p>
+
+                            <p>
+                                <strong>Work Mode:</strong>
+                                {{ job.work_mode }}
+                            </p>
+
+                            <a href="{% url 'job_details' job.id %}">
+                                View Details
+                            </a>
+
+                        </div>
+
+                    {% empty %}
+
+                        <p>No jobs available at the moment.</p>
+
+                    {% endfor %}
+
+                </section>
+
+
+                <!-- Profile Overview -->
+                <section class="profile-overview-section">
+
+                    <div class="section-header">
+                        <h2>Your Profile</h2>
+
+                        <a href="{% url 'profile' %}">
+                            Edit Profile
+                        </a>
+                    </div>
+
+                    <p>
+                        <strong>Username:</strong>
+                        {{ user.username }}
+                    </p>
+
+                    <p>
+                        <strong>Skills:</strong>
+                        {% if profile.skills %}
+                            {{ profile.skills }}
+                        {% else %}
+                            Add your skills to your profile.
+                        {% endif %}
+                    </p>
+
+                    <a href="{% url 'profile' %}">
+                        View Complete Profile
+                    </a>
+
+                </section>
+
+
+                <!-- Career Activities -->
+                <section class="career-activities-section">
+
+                    <h2>Your Career Activities</h2>
+
+                    <div class="activity-links">
+                        <a href="{% url 'saved_jobs'%}">saved jobs</a>
+                    
+
+                        <a href="{% url 'My_Application' %}">
+                            My Applications
+                        </a>
+
+                        <a href="{% url 'projects' %}">
+                            My Projects
+                        </a>
+
+                       
+
+                        <a href="{% url 'career-chatbot' %}">
+                            Career Assistant
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+
+            <!-- RIGHT COLUMN: AI Recommendations -->
+            <aside class="recommendations-sidebar">
+
+                <section class="ai-recommendations-section">
+
+                    <div class="section-header">
+                        <h2>AI Recommendations</h2>
+                    </div>
+
+                    <p>
+                        Discover jobs that match your profile skills.
+                    </p>
+
+
+                    {% for job in recommended_jobs %}
+
+                        <div class="recommended-job-card">
+
+                            <h3>{{ job.title }}</h3>
+
+                            <p>
+                                {{ job.company }}
+                            </p>
+
+                            <p>
+                                {{ job.location }}
+                            </p>
+
+                            <a href="{% url 'job_details' job.id %}">
+                                Explore Job
+                            </a>
+
+                        </div>
+
+                    {% empty %}
+
+                        <p>
+                            No matching jobs found yet.
+                            Update your profile skills to discover
+                            more opportunities.
+                        </p>
+
+                    {% endfor %}
+
+
+                    <a href="{% url 'ai_recommendations' %}">
+                        View All AI Recommendations
+                    </a>
+
+                </section>
+
+            </aside>
+
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <p>© 2026 Career Connect. All rights reserved.</p>
+
+    </footer>
+
+</body>
+</html>

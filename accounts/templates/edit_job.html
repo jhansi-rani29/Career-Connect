@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <div class="edit-job-page">
+    <div class="edit-job-card">
+        <!---
+    <h4>{{ job.title }}</h4>
+    <p>{{ job.Company }}</p>
+    <p>{{ job.location }}</p>-->
+    <h2>Edit job</h2>
+    <form method="POST">
+     {% csrf_token %}
+     {{ form.as_p }}
+     <button type="submit">submit</button>
+    </form>
+    </div>
+    </div>
+</body>
+</html>
